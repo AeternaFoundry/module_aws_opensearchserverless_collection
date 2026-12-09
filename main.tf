@@ -17,6 +17,14 @@ resource "aws_opensearchserverless_collection" "opensearchserverless_collections
     }
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
+
   dynamic "vector_options" {
     for_each = each.value.vector_options != null ? each.value.vector_options : []
     content {

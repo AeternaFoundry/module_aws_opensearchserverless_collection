@@ -13,6 +13,9 @@ Optional:
     - encryption_config (block):
         - aws_owned_key (optional)
         - kms_key_arn (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
     - vector_options (block):
         - serverless_vector_acceleration (optional)
 EOT
@@ -29,6 +32,10 @@ EOT
       aws_owned_key = optional(bool)
       kms_key_arn   = optional(string)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
     vector_options = optional(list(object({
       serverless_vector_acceleration = optional(string)
     })))
